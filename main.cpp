@@ -3,6 +3,11 @@
 #include <limits>
 #include <string>
 
+static void clearInputLine() {
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
 int main() {
     int choice = -1;
     while (true) {
@@ -11,8 +16,11 @@ int main() {
                   << "4. Mark Attendance\n5. Update GPA\n6. Delete Student\n"
                   << "0. Exit\nChoice: ";
         if (!(std::cin >> choice)) {
-            break;
+            clearInputLine();
+            std::cout << "Invalid choice.\n";
+            continue;
         }
+        clearInputLine();
         if (choice == 0) break;
         std::cout << "Selected option " << choice << ".\n";
     }
