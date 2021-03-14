@@ -16,4 +16,12 @@ inline double attendancePercent(const Student& s) {
     return (static_cast<double>(s.classesAttended) * 100.0) / s.classesTotal;
 }
 
+inline bool isValidStudent(const Student& s) {
+    if (s.id <= 0 || s.name.empty()) return false;
+    if (s.gpa < 0.0 || s.gpa > 4.0) return false;
+    if (s.classesTotal < 0 || s.classesAttended < 0) return false;
+    if (s.classesAttended > s.classesTotal) return false;
+    return true;
+}
+
 #endif
