@@ -1,0 +1,11 @@
+#ifndef RECORDS_H
+#define RECORDS_H
+
+#include <string>
+#include <vector>
+#include "student.h"
+
+int findStudentIndexById(const std::vector<Student>& students, int id);
+bool addStudent(std::vector<Student>& students, const Student& entry);
+
+#endif
