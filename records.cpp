@@ -24,6 +24,7 @@ int findStudentIndexById(const std::vector<Student>& students, int id) {
 bool addStudent(std::vector<Student>& students, const Student& entry) {
     const Student& clean = entry;
     if (!isValidStudent(clean)) return false;
+    if (findStudentIndexById(students, clean.id) != -1) return false;
     students.push_back(clean);
     return true;
 }
