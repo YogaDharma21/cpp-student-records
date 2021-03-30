@@ -7,5 +7,6 @@
 
 int findStudentIndexById(const std::vector<Student>& students, int id);
 bool addStudent(std::vector<Student>& students, const Student& entry);
+void printStudentsTable(const std::vector<Student>& students);
 
 #endif

@@ -28,3 +28,22 @@ bool addStudent(std::vector<Student>& students, const Student& entry) {
     students.push_back(clean);
     return true;
 }
+
+void printStudentsTable(const std::vector<Student>& students) {
+    // Print student records
+    std::cout << std::left << std::setw(6) << "ID"
+              << std::setw(22) << "Name"
+              << std::right << std::setw(8) << "GPA"
+              << std::setw(12) << "Attended"
+              << std::setw(12) << "Rate(%)" << "\n";
+    std::cout << std::string(60, '-') << "\n";
+    for (const auto& s : students) {
+        std::string ratio = std::to_string(s.classesAttended) + "/" + std::to_string(s.classesTotal);
+        std::cout << std::left << std::setw(6) << s.id
+                  << std::setw(22) << s.name.substr(0, 20)
+                  << std::right << std::setw(8) << std::fixed << std::setprecision(2) << s.gpa
+                  << std::setw(12) << ratio
+                  << std::setw(11) << std::fixed << std::setprecision(1) << attendancePercent(s) << "%"
+                   << "\n";
+    }
+}
