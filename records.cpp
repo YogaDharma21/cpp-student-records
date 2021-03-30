@@ -62,3 +62,12 @@ bool updateStudentGpa(std::vector<Student>& students, int id, double newGpa) {
     students[idx].gpa = newGpa;
     return true;
 }
+
+bool markAttendance(std::vector<Student>& students, int id, bool present) {
+    int idx = findStudentIndexById(students, id);
+    if (idx < 0) return false;
+    Student& s = students[idx];
+    s.classesTotal += 1;
+    if (present) s.classesAttended += 1;
+    return true;
+}
