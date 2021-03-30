@@ -47,3 +47,10 @@ void printStudentsTable(const std::vector<Student>& students) {
                    << "\n";
     }
 }
+
+bool removeStudentById(std::vector<Student>& students, int id) {
+    int idx = findStudentIndexById(students, id);
+    if (idx < 0) return false;
+    students.erase(students.begin() + idx);
+    return true;
+}
