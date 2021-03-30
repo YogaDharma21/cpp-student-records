@@ -54,3 +54,11 @@ bool removeStudentById(std::vector<Student>& students, int id) {
     students.erase(students.begin() + idx);
     return true;
 }
+
+bool updateStudentGpa(std::vector<Student>& students, int id, double newGpa) {
+    if (newGpa < 0.0 || newGpa > 4.0) return false;
+    int idx = findStudentIndexById(students, id);
+    if (idx < 0) return false;
+    students[idx].gpa = newGpa;
+    return true;
+}

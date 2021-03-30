@@ -9,5 +9,6 @@ int findStudentIndexById(const std::vector<Student>& students, int id);
 bool addStudent(std::vector<Student>& students, const Student& entry);
 void printStudentsTable(const std::vector<Student>& students);
 bool removeStudentById(std::vector<Student>& students, int id);
+bool updateStudentGpa(std::vector<Student>& students, int id, double newGpa);
 
 #endif
