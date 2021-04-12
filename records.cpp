@@ -67,6 +67,7 @@ bool markAttendance(std::vector<Student>& students, int id, bool present) {
     int idx = findStudentIndexById(students, id);
     if (idx < 0) return false;
     Student& s = students[idx];
+    if (s.classesTotal >= 500 || s.classesTotal < 0 || s.classesAttended < 0) return false;
     s.classesTotal += 1;
     if (present) s.classesAttended += 1;
     return true;
