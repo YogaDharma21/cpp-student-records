@@ -72,3 +72,14 @@ bool markAttendance(std::vector<Student>& students, int id, bool present) {
     if (present) s.classesAttended += 1;
     return true;
 }
+
+std::vector<Student> searchStudentsByName(const std::vector<Student>& students, const std::string& query) {
+    std::vector<Student> out;
+    std::string needle = lowerText(query);
+    for (const auto& s : students) {
+        if (lowerText(s.name).find(needle) != std::string::npos) {
+            out.push_back(s);
+        }
+    }
+    return out;
+}
