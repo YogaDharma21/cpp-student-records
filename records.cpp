@@ -83,3 +83,11 @@ std::vector<Student> searchStudentsByName(const std::vector<Student>& students, 
     }
     return out;
 }
+
+int nextAvailableId(const std::vector<Student>& students) {
+    int maxId = 100;
+    for (const auto& s : students) {
+        if (s.id > maxId) maxId = s.id;
+    }
+    return maxId + 1;
+}

@@ -12,5 +12,6 @@ bool removeStudentById(std::vector<Student>& students, int id);
 bool updateStudentGpa(std::vector<Student>& students, int id, double newGpa);
 bool markAttendance(std::vector<Student>& students, int id, bool present);
 std::vector<Student> searchStudentsByName(const std::vector<Student>& students, const std::string& query);
+int nextAvailableId(const std::vector<Student>& students);
 
 #endif
