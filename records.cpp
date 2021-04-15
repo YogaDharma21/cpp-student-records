@@ -91,3 +91,11 @@ int nextAvailableId(const std::vector<Student>& students) {
     }
     return maxId + 1;
 }
+
+std::vector<Student> filterByMinAttendance(const std::vector<Student>& students, double minPercent) {
+    std::vector<Student> out;
+    for (const auto& s : students) {
+        if (attendancePercent(s) >= minPercent) out.push_back(s);
+    }
+    return out;
+}
