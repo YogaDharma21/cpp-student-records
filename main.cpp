@@ -1,7 +1,9 @@
+#include "records.h"
 #include "student.h"
 #include <iostream>
 #include <limits>
 #include <string>
+#include <vector>
 
 static void clearInputLine() {
     std::cin.clear();
@@ -9,6 +11,7 @@ static void clearInputLine() {
 }
 
 int main() {
+    std::vector<Student> students;
     int choice = -1;
     while (true) {
         std::cout << "\n=== Student Records Manager ===\n";
@@ -22,7 +25,27 @@ int main() {
         }
         clearInputLine();
         if (choice == 0) break;
-        std::cout << "Selected option " << choice << ".\n";
+        if (choice == 1) {
+            printStudentsTable(students);
+        } else if (choice == 2) {
+            Student s;
+            s.id = nextAvailableId(students);
+            std::cout << "Name: ";
+            std::getline(std::cin, s.name);
+            std::cout << "GPA (0.0-4.0): ";
+            if (!(std::cin >> s.gpa)) { clearInputLine(); continue; }
+            clearInputLine();
+            if (addStudent(students, s)) {
+                std::cout << "Added student ID " << s.id << ".\n";
+            } else {
+                std::cout << "Failed to add student.\n";
+            }
+        } else if (choice == 3) {
+            std::string q;
+            std::cout << "Search name: ";
+            std::getline(std::cin, q);
+            printStudentsTable(searchStudentsByName(students, q));
+        }
     }
     return 0;
 }
