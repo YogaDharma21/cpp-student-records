@@ -14,5 +14,6 @@ bool markAttendance(std::vector<Student>& students, int id, bool present);
 std::vector<Student> searchStudentsByName(const std::vector<Student>& students, const std::string& query);
 int nextAvailableId(const std::vector<Student>& students);
 std::vector<Student> filterByMinAttendance(const std::vector<Student>& students, double minPercent);
+std::vector<Student> filterByHonorRoll(const std::vector<Student>& students, double minGpa = 3.5);
 
 #endif

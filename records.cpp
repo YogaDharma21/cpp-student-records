@@ -99,3 +99,11 @@ std::vector<Student> filterByMinAttendance(const std::vector<Student>& students,
     }
     return out;
 }
+
+std::vector<Student> filterByHonorRoll(const std::vector<Student>& students, double minGpa) {
+    std::vector<Student> out;
+    for (const auto& s : students) {
+        if (s.gpa >= minGpa) out.push_back(s);
+    }
+    return out;
+}
