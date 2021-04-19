@@ -45,6 +45,23 @@ int main() {
             std::cout << "Search name: ";
             std::getline(std::cin, q);
             printStudentsTable(searchStudentsByName(students, q));
+        } else if (choice == 4) {
+            int id = 0; char pres = 'y';
+            std::cout << "Student ID: ";
+            if (!(std::cin >> id)) { clearInputLine(); continue; }
+            std::cout << "Present (y/n)? ";
+            std::cin >> pres; clearInputLine();
+            if (markAttendance(students, id, pres == 'y' || pres == 'Y')) { std::cout << "Updated.\n"; }
+            else std::cout << "Student not found.\n";
+        } else if (choice == 5) {
+            int id = 0; double g = 0.0;
+            std::cout << "Student ID: ";
+            if (!(std::cin >> id)) { clearInputLine(); continue; }
+            std::cout << "New GPA: ";
+            if (!(std::cin >> g)) { clearInputLine(); continue; }
+            clearInputLine();
+            if (updateStudentGpa(students, id, g)) { std::cout << "GPA updated.\n"; }
+            else std::cout << "Update failed.\n";
         }
     }
     return 0;
