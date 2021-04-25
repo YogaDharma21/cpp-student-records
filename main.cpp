@@ -62,6 +62,17 @@ int main() {
             clearInputLine();
             if (updateStudentGpa(students, id, g)) { std::cout << "GPA updated.\n"; }
             else std::cout << "Update failed.\n";
+        } else if (choice == 6) {
+            int id = 0; char confirm = 'n';
+            std::cout << "ID to delete: ";
+            if (!(std::cin >> id)) { clearInputLine(); continue; }
+            std::cout << "Confirm delete ID " << id << " (y/n)? ";
+            std::cin >> confirm; clearInputLine();
+            if ((confirm == 'y' || confirm == 'Y') && removeStudentById(students, id)) {
+                std::cout << "Removed.\n";
+            } else {
+                std::cout << "Not removed.\n";
+            }
         }
     }
     return 0;
