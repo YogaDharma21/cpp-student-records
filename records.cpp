@@ -30,7 +30,10 @@ bool addStudent(std::vector<Student>& students, const Student& entry) {
 }
 
 void printStudentsTable(const std::vector<Student>& students) {
-    // Print student records
+    if (students.empty()) {
+        std::cout << "No student records found.\n";
+        return;
+    }
     std::cout << std::left << std::setw(6) << "ID"
               << std::setw(22) << "Name"
               << std::right << std::setw(8) << "GPA"
