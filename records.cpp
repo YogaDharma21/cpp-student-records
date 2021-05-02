@@ -12,6 +12,18 @@ static std::string lowerText(const std::string& text) {
     return out;
 }
 
+static std::string trimSpaces(const std::string& raw) {
+    std::size_t start = 0;
+    while (start < raw.size() && std::isspace(static_cast<unsigned char>(raw[start]))) {
+        ++start;
+    }
+    std::size_t end = raw.size();
+    while (end > start && std::isspace(static_cast<unsigned char>(raw[end - 1]))) {
+        --end;
+    }
+    return raw.substr(start, end - start);
+}
+
 int findStudentIndexById(const std::vector<Student>& students, int id) {
     for (std::size_t i = 0; i < students.size(); ++i) {
         if (students[i].id == id) {
@@ -22,7 +34,8 @@ int findStudentIndexById(const std::vector<Student>& students, int id) {
 }
 
 bool addStudent(std::vector<Student>& students, const Student& entry) {
-    const Student& clean = entry;
+    Student clean = entry;
+    clean.name = trimSpaces(clean.name);
     if (!isValidStudent(clean)) return false;
     if (findStudentIndexById(students, clean.id) != -1) return false;
     students.push_back(clean);
