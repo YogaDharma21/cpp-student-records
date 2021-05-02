@@ -110,3 +110,12 @@ std::vector<Student> filterByHonorRoll(const std::vector<Student>& students, dou
     }
     return out;
 }
+
+void markBatchAttendance(std::vector<Student>& students, bool present) {
+    for (auto& s : students) {
+        if (s.classesTotal < 500) {
+            s.classesTotal += 1;
+            if (present) s.classesAttended += 1;
+        }
+    }
+}
