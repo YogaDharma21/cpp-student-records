@@ -36,6 +36,7 @@ int findStudentIndexById(const std::vector<Student>& students, int id) {
 bool addStudent(std::vector<Student>& students, const Student& entry) {
     Student clean = entry;
     clean.name = trimSpaces(clean.name);
+    if (clean.name.empty()) return false;
     if (!isValidStudent(clean)) return false;
     if (findStudentIndexById(students, clean.id) != -1) return false;
     students.push_back(clean);
