@@ -16,5 +16,6 @@ int nextAvailableId(const std::vector<Student>& students);
 std::vector<Student> filterByMinAttendance(const std::vector<Student>& students, double minPercent);
 std::vector<Student> filterByHonorRoll(const std::vector<Student>& students, double minGpa = 3.5);
 void markBatchAttendance(std::vector<Student>& students, bool present);
+void printStudentDetail(const Student& student);
 
 #endif

@@ -132,3 +132,10 @@ void markBatchAttendance(std::vector<Student>& students, bool present) {
         }
     }
 }
+
+void printStudentDetail(const Student& student) {
+    std::cout << "ID #" << student.id << " | " << student.name
+              << " | GPA: " << std::fixed << std::setprecision(2) << student.gpa
+              << " | Attendance: " << student.classesAttended << "/" << student.classesTotal
+              << " (" << std::setprecision(1) << attendancePercent(student) << "%)\n";
+}
