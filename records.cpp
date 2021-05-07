@@ -24,6 +24,16 @@ static std::string trimSpaces(const std::string& raw) {
     return raw.substr(start, end - start);
 }
 
+static std::string gpaToLetter(double gpa) {
+    if (gpa >= 3.7) return "A";
+    if (gpa >= 3.3) return "A-";
+    if (gpa >= 3.0) return "B+";
+    if (gpa >= 2.7) return "B";
+    if (gpa >= 2.0) return "C";
+    if (gpa >= 1.0) return "D";
+    return "F";
+}
+
 int findStudentIndexById(const std::vector<Student>& students, int id) {
     for (std::size_t i = 0; i < students.size(); ++i) {
         if (students[i].id == id) {
@@ -52,8 +62,8 @@ void printStudentsTable(const std::vector<Student>& students) {
               << std::setw(22) << "Name"
               << std::right << std::setw(8) << "GPA"
               << std::setw(12) << "Attended"
-              << std::setw(12) << "Rate(%)" << "\n";
-    std::cout << std::string(60, '-') << "\n";
+              << std::setw(12) << "Rate(%)" << std::setw(7) << "Grade" << "\n";
+    std::cout << std::string(67, '-') << "\n";
     for (const auto& s : students) {
         std::string ratio = std::to_string(s.classesAttended) + "/" + std::to_string(s.classesTotal);
         std::cout << std::left << std::setw(6) << s.id
@@ -61,7 +71,7 @@ void printStudentsTable(const std::vector<Student>& students) {
                   << std::right << std::setw(8) << std::fixed << std::setprecision(2) << s.gpa
                   << std::setw(12) << ratio
                   << std::setw(11) << std::fixed << std::setprecision(1) << attendancePercent(s) << "%"
-                   << "\n";
+                   << std::setw(7) << gpaToLetter(s.gpa) << "\n";
     }
 }
 
