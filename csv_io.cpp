@@ -17,7 +17,25 @@ static std::vector<std::string> splitCsvLine(const std::string& line) {
 
 std::vector<Student> loadStudentsCsv(const std::string& path) {
     std::vector<Student> out;
-    (void)path;
+    std::ifstream in(path);
+    if (!in.is_open()) {
+        return out;
+    }
+    std::string line;
+    while (std::getline(in, line)) {
+        if (line.empty()) continue;
+        auto cols = splitCsvLine(line);
+        if (cols.size() != 5) {
+            continue;
+        }
+        Student s;
+        s.id = std::stoi(cols[0]);
+        s.name = cols[1];
+        s.gpa = std::stod(cols[2]);
+        s.classesAttended = std::stoi(cols[3]);
+        s.classesTotal = std::stoi(cols[4]);
+        out.push_back(s);
+    }
     return out;
 }
 
