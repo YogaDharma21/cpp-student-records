@@ -22,8 +22,13 @@ std::vector<Student> loadStudentsCsv(const std::string& path) {
         return out;
     }
     std::string line;
+    bool checkedHeader = false;
     while (std::getline(in, line)) {
         if (line.empty()) continue;
+        if (!checkedHeader) {
+            checkedHeader = true;
+            if (line.rfind("id,", 0) == 0) continue;
+        }
         auto cols = splitCsvLine(line);
         if (cols.size() != 5) {
             continue;
