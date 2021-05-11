@@ -24,6 +24,9 @@ std::vector<Student> loadStudentsCsv(const std::string& path) {
     std::string line;
     bool checkedHeader = false;
     while (std::getline(in, line)) {
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
         if (line.empty()) continue;
         if (!checkedHeader) {
             checkedHeader = true;
