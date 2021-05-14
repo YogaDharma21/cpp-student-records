@@ -52,7 +52,7 @@ bool saveStudentsCsv(const std::string& path, const std::vector<Student>& studen
     if (!out.is_open()) return false;
     out << "id,name,gpa,classes_attended,classes_total\n";
     for (const auto& s : students) {
-        out << s.id << "," << s.name << "," << s.gpa
+        out << s.id << "," << s.name << "," << std::fixed << std::setprecision(2) << s.gpa
             << "," << s.classesAttended << "," << s.classesTotal << "\n";
     }
     return out.good();
