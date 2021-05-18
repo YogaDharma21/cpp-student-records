@@ -36,13 +36,16 @@ std::vector<Student> loadStudentsCsv(const std::string& path) {
         if (cols.size() != 5) {
             continue;
         }
-        Student s;
-        s.id = std::stoi(cols[0]);
-        s.name = cols[1];
-        s.gpa = std::stod(cols[2]);
-        s.classesAttended = std::stoi(cols[3]);
-        s.classesTotal = std::stoi(cols[4]);
-        out.push_back(s);
+        try {
+            Student s;
+            s.id = std::stoi(cols[0]);
+            s.name = cols[1];
+            s.gpa = std::stod(cols[2]);
+            s.classesAttended = std::stoi(cols[3]);
+            s.classesTotal = std::stoi(cols[4]);
+            out.push_back(s);
+        } catch (const std::exception&) {
+        }
     }
     return out;
 }
