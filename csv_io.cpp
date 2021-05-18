@@ -15,11 +15,11 @@ static std::vector<std::string> splitCsvLine(const std::string& line) {
     return cols;
 }
 
-std::vector<Student> loadStudentsCsv(const std::string& path) {
-    std::vector<Student> out;
+CsvLoadReport loadStudentsCsvWithReport(const std::string& path) {
+    CsvLoadReport report;
     std::ifstream in(path);
     if (!in.is_open()) {
-        return out;
+        return report;
     }
     std::string line;
     bool checkedHeader = false;
@@ -34,6 +34,7 @@ std::vector<Student> loadStudentsCsv(const std::string& path) {
         }
         auto cols = splitCsvLine(line);
         if (cols.size() != 5) {
+            report.skippedRows++;
             continue;
         }
         try {
@@ -43,11 +44,17 @@ std::vector<Student> loadStudentsCsv(const std::string& path) {
             s.gpa = std::stod(cols[2]);
             s.classesAttended = std::stoi(cols[3]);
             s.classesTotal = std::stoi(cols[4]);
-            out.push_back(s);
+            report.students.push_back(s);
+            report.loadedRows++;
         } catch (const std::exception&) {
+            report.skippedRows++;
         }
     }
-    return out;
+    return report;
+}
+
+std::vector<Student> loadStudentsCsv(const std::string& path) {
+    return loadStudentsCsvWithReport(path).students;
 }
 
 bool saveStudentsCsv(const std::string& path, const std::vector<Student>& students) {
