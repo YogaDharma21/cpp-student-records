@@ -15,6 +15,19 @@ static std::vector<std::string> splitCsvLine(const std::string& line) {
     return cols;
 }
 
+static std::string formatCsvName(const std::string& name) {
+    if (name.find(',') == std::string::npos && name.find('"') == std::string::npos) {
+        return name;
+    }
+    std::string quoted = "\"";
+    for (char ch : name) {
+        if (ch == '"') quoted += '"';
+        quoted.push_back(ch);
+    }
+    quoted.push_back('"');
+    return quoted;
+}
+
 CsvLoadReport loadStudentsCsvWithReport(const std::string& path) {
     CsvLoadReport report;
     std::ifstream in(path);
@@ -62,7 +75,7 @@ bool saveStudentsCsv(const std::string& path, const std::vector<Student>& studen
     if (!out.is_open()) return false;
     out << "id,name,gpa,classes_attended,classes_total\n";
     for (const auto& s : students) {
-        out << s.id << "," << s.name << "," << std::fixed << std::setprecision(2) << s.gpa
+        out << s.id << "," << formatCsvName(s.name) << "," << std::fixed << std::setprecision(2) << s.gpa
             << "," << s.classesAttended << "," << s.classesTotal << "\n";
     }
     return out.good();
