@@ -7,11 +7,25 @@
 
 static std::vector<std::string> splitCsvLine(const std::string& line) {
     std::vector<std::string> cols;
-    std::istringstream iss(line);
-    std::string part;
-    while (std::getline(iss, part, ',')) {
-        cols.push_back(part);
+    std::string field;
+    bool inQuotes = false;
+    for (std::size_t i = 0; i < line.size(); ++i) {
+        char ch = line[i];
+        if (ch == '"') {
+            if (inQuotes && i + 1 < line.size() && line[i + 1] == '"') {
+                field.push_back('"');
+                ++i;
+            } else {
+                inQuotes = !inQuotes;
+            }
+        } else if (ch == ',' && !inQuotes) {
+            cols.push_back(field);
+            field.clear();
+        } else {
+            field.push_back(ch);
+        }
     }
+    cols.push_back(field);
     return cols;
 }
 
