@@ -94,3 +94,7 @@ bool saveStudentsCsv(const std::string& path, const std::vector<Student>& studen
     }
     return out.good();
 }
+
+bool exportFilteredCsv(const std::string& path, const std::vector<Student>& students) {
+    return saveStudentsCsv(path, students);
+}

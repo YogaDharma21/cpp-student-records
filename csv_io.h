@@ -14,5 +14,6 @@ struct CsvLoadReport {
 CsvLoadReport loadStudentsCsvWithReport(const std::string& path);
 std::vector<Student> loadStudentsCsv(const std::string& path);
 bool saveStudentsCsv(const std::string& path, const std::vector<Student>& students);
+bool exportFilteredCsv(const std::string& path, const std::vector<Student>& students);
 
 #endif
