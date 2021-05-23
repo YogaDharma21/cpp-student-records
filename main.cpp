@@ -1,3 +1,4 @@
+#include "csv_io.h"
 #include "records.h"
 #include "student.h"
 #include <iostream>
@@ -11,12 +12,18 @@ static void clearInputLine() {
 }
 
 int main() {
-    std::vector<Student> students;
+    std::string csvPath = "data/students.csv";
+    auto loadRes = loadStudentsCsvWithReport(csvPath);
+    std::vector<Student> students = loadRes.students;
+    if (loadRes.skippedRows > 0) {
+        std::cout << "Skipped " << loadRes.skippedRows << " invalid CSV rows.\n";
+    }
     int choice = -1;
     while (true) {
         std::cout << "\n=== Student Records Manager ===\n";
         std::cout << "1. List Students\n2. Add Student\n3. Search by Name\n"
                   << "4. Mark Attendance\n5. Update GPA\n6. Delete Student\n"
+                  << "9. Save CSV\n"
                   << "0. Exit\nChoice: ";
         if (!(std::cin >> choice)) {
             clearInputLine();
@@ -73,6 +80,9 @@ int main() {
             } else {
                 std::cout << "Not removed.\n";
             }
+        } else if (choice == 9) {
+            if (saveStudentsCsv(csvPath, students)) { std::cout << "Saved.\n"; }
+            else std::cout << "Save failed.\n";
         }
     }
     return 0;
