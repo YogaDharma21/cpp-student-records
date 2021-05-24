@@ -102,3 +102,19 @@ bool saveStudentsCsv(const std::string& path, const std::vector<Student>& studen
 bool exportFilteredCsv(const std::string& path, const std::vector<Student>& students) {
     return saveStudentsCsv(path, students);
 }
+
+bool appendStudentCsv(const std::string& path, const Student& student) {
+    if (!isValidStudent(student)) return false;
+    std::ifstream check(path);
+    bool needHeader = !check.is_open() || check.peek() == std::ifstream::traits_type::eof();
+    check.close();
+    std::ofstream out(path, std::ios::app);
+    if (!out.is_open()) return false;
+    if (needHeader) {
+        out << "id,name,gpa,classes_attended,classes_total\n";
+    }
+    out << student.id << "," << formatCsvName(student.name) << ","
+        << std::fixed << std::setprecision(2) << student.gpa
+        << "," << student.classesAttended << "," << student.classesTotal << "\n";
+    return out.good();
+}
