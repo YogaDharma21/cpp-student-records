@@ -71,6 +71,10 @@ CsvLoadReport loadStudentsCsvWithReport(const std::string& path) {
             s.gpa = std::stod(cols[2]);
             s.classesAttended = std::stoi(cols[3]);
             s.classesTotal = std::stoi(cols[4]);
+            if (!isValidStudent(s)) {
+            report.skippedRows++;
+                continue;
+            }
             report.students.push_back(s);
             report.loadedRows++;
         } catch (const std::exception&) {
