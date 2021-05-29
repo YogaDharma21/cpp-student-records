@@ -75,6 +75,14 @@ CsvLoadReport loadStudentsCsvWithReport(const std::string& path) {
             report.skippedRows++;
                 continue;
             }
+            bool duplicate = false;
+            for (const auto& existing : report.students) {
+                if (existing.id == s.id) { duplicate = true; break; }
+            }
+            if (duplicate) {
+            report.skippedRows++;
+                continue;
+            }
             report.students.push_back(s);
             report.loadedRows++;
         } catch (const std::exception&) {
