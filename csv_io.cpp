@@ -5,6 +5,14 @@
 #include <sstream>
 #include <stdexcept>
 
+static std::string trimCsvField(const std::string& raw) {
+    std::size_t s = 0;
+    while (s < raw.size() && std::isspace(static_cast<unsigned char>(raw[s]))) ++s;
+    std::size_t e = raw.size();
+    while (e > s && std::isspace(static_cast<unsigned char>(raw[e - 1]))) --e;
+    return raw.substr(s, e - s);
+}
+
 static std::vector<std::string> splitCsvLine(const std::string& line) {
     std::vector<std::string> cols;
     std::string field;
@@ -67,7 +75,7 @@ CsvLoadReport loadStudentsCsvWithReport(const std::string& path) {
         try {
             Student s;
             s.id = std::stoi(cols[0]);
-            s.name = cols[1];
+            s.name = trimCsvField(cols[1]);
             s.gpa = std::stod(cols[2]);
             s.classesAttended = std::stoi(cols[3]);
             s.classesTotal = std::stoi(cols[4]);
