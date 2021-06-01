@@ -65,7 +65,8 @@ CsvLoadReport loadStudentsCsvWithReport(const std::string& path) {
         if (line.empty()) continue;
         if (!checkedHeader) {
             checkedHeader = true;
-            if (line.rfind("id,", 0) == 0) continue;
+            auto headerCols = splitCsvLine(line);
+            if (headerCols.size() == 5 && headerCols[0] == "id") continue;
         }
         auto cols = splitCsvLine(line);
         if (cols.size() != 5) {
