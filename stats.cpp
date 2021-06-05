@@ -22,3 +22,36 @@ double averageAttendance(const std::vector<Student>& students) {
     }
     return sum / static_cast<double>(students.size());
 }
+
+double minGpa(const std::vector<Student>& students) {
+    if (students.empty()) return 0.0;
+    double best = students[0].gpa;
+    for (const auto& s : students) best = std::min(best, s.gpa);
+    return best;
+}
+
+double maxGpa(const std::vector<Student>& students) {
+    if (students.empty()) return 0.0;
+    double best = students[0].gpa;
+    for (const auto& s : students) best = std::max(best, s.gpa);
+    return best;
+}
+
+double medianGpa(std::vector<Student> students) {
+    if (students.empty()) return 0.0;
+    std::sort(students.begin(), students.end(), [](const Student& a, const Student& b) {
+        return a.gpa < b.gpa;
+    });
+    std::size_t n = students.size();
+    return students[n / 2].gpa;
+}
+
+ClassStats computeClassStats(const std::vector<Student>& students) {
+    ClassStats stats;
+    stats.avgGpa = averageGpa(students);
+    stats.avgAttendance = averageAttendance(students);
+    stats.minGpa = minGpa(students);
+    stats.maxGpa = maxGpa(students);
+    stats.medianGpa = medianGpa(students);
+    return stats;
+}

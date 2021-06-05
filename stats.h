@@ -7,9 +7,16 @@
 struct ClassStats {
     double avgGpa = 0.0;
     double avgAttendance = 0.0;
+    double minGpa = 0.0;
+    double maxGpa = 0.0;
+    double medianGpa = 0.0;
 };
 
 double averageGpa(const std::vector<Student>& students);
 double averageAttendance(const std::vector<Student>& students);
+double minGpa(const std::vector<Student>& students);
+double maxGpa(const std::vector<Student>& students);
+double medianGpa(std::vector<Student> students);
+ClassStats computeClassStats(const std::vector<Student>& students);
 
 #endif
