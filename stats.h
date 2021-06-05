@@ -18,5 +18,6 @@ double minGpa(const std::vector<Student>& students);
 double maxGpa(const std::vector<Student>& students);
 double medianGpa(std::vector<Student> students);
 ClassStats computeClassStats(const std::vector<Student>& students);
+void bubbleSortByGpaDescending(std::vector<Student>& students);
 
 #endif

@@ -55,3 +55,14 @@ ClassStats computeClassStats(const std::vector<Student>& students) {
     stats.medianGpa = medianGpa(students);
     return stats;
 }
+
+void bubbleSortByGpaDescending(std::vector<Student>& students) {
+    if (students.size() < 2) return;
+    for (std::size_t i = 0; i + 1 < students.size(); ++i) {
+        for (std::size_t j = 0; j + 1 < students.size() - i; ++j) {
+            if (students[j].gpa < students[j + 1].gpa) {
+                std::swap(students[j], students[j + 1]);
+            }
+        }
+    }
+}
