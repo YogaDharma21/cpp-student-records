@@ -83,3 +83,19 @@ void selectionSortByNameAscending(std::vector<Student>& students) {
         }
     }
 }
+
+void selectionSortByAttendanceDescending(std::vector<Student>& students) {
+    for (std::size_t i = 0; i + 1 < students.size(); ++i) {
+        std::size_t bestIdx = i;
+        for (std::size_t j = i + 1; j < students.size(); ++j) {
+            double pctJ = attendancePercent(students[j]);
+            double pctBest = attendancePercent(students[bestIdx]);
+            if (pctJ > pctBest) {
+                bestIdx = j;
+            }
+        }
+        if (bestIdx != i) {
+            std::swap(students[i], students[bestIdx]);
+        }
+    }
+}
