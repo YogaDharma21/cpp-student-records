@@ -99,3 +99,15 @@ void selectionSortByAttendanceDescending(std::vector<Student>& students) {
         }
     }
 }
+
+void insertionSortByIdAscending(std::vector<Student>& students) {
+    for (std::size_t i = 1; i < students.size(); ++i) {
+        Student key = students[i];
+        std::size_t j = i;
+        while (j > 0 && students[j - 1].id > key.id) {
+            students[j] = students[j - 1];
+            --j;
+        }
+        students[j] = key;
+    }
+}

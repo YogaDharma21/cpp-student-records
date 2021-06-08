@@ -21,5 +21,6 @@ ClassStats computeClassStats(const std::vector<Student>& students);
 void bubbleSortByGpaDescending(std::vector<Student>& students);
 void selectionSortByNameAscending(std::vector<Student>& students);
 void selectionSortByAttendanceDescending(std::vector<Student>& students);
+void insertionSortByIdAscending(std::vector<Student>& students);
 
 #endif
