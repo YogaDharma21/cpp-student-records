@@ -69,3 +69,17 @@ void bubbleSortByGpaDescending(std::vector<Student>& students) {
         if (!swapped) break;
     }
 }
+
+void selectionSortByNameAscending(std::vector<Student>& students) {
+    for (std::size_t i = 0; i + 1 < students.size(); ++i) {
+        std::size_t minIdx = i;
+        for (std::size_t j = i + 1; j < students.size(); ++j) {
+            if (students[j].name < students[minIdx].name) {
+                minIdx = j;
+            }
+        }
+        if (minIdx != i) {
+            std::swap(students[i], students[minIdx]);
+        }
+    }
+}
