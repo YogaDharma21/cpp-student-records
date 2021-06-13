@@ -23,8 +23,8 @@ double minGpa(const std::vector<Student>& students);
 double maxGpa(const std::vector<Student>& students);
 double medianGpa(std::vector<Student> students);
 ClassStats computeClassStats(const std::vector<Student>& students);
-void bubbleSortByGpaDescending(std::vector<Student>& students);
-void selectionSortByNameAscending(std::vector<Student>& students);
+SortStepMetrics bubbleSortByGpaDescending(std::vector<Student>& students);
+SortStepMetrics selectionSortByNameAscending(std::vector<Student>& students);
 void selectionSortByAttendanceDescending(std::vector<Student>& students);
 void insertionSortByIdAscending(std::vector<Student>& students);
 

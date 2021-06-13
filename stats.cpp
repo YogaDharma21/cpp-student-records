@@ -56,32 +56,40 @@ ClassStats computeClassStats(const std::vector<Student>& students) {
     return stats;
 }
 
-void bubbleSortByGpaDescending(std::vector<Student>& students) {
-    if (students.size() < 2) return;
+SortStepMetrics bubbleSortByGpaDescending(std::vector<Student>& students) {
+    SortStepMetrics metrics;
+    if (students.size() < 2) return metrics;
     for (std::size_t i = 0; i + 1 < students.size(); ++i) {
         bool swapped = false;
         for (std::size_t j = 0; j + 1 < students.size() - i; ++j) {
+            metrics.comparisons++;
             if (students[j].gpa < students[j + 1].gpa) {
                 std::swap(students[j], students[j + 1]);
+                metrics.swaps++;
                 swapped = true;
             }
         }
         if (!swapped) break;
     }
+    return metrics;
 }
 
-void selectionSortByNameAscending(std::vector<Student>& students) {
+SortStepMetrics selectionSortByNameAscending(std::vector<Student>& students) {
+    SortStepMetrics metrics;
     for (std::size_t i = 0; i + 1 < students.size(); ++i) {
         std::size_t minIdx = i;
         for (std::size_t j = i + 1; j < students.size(); ++j) {
+            metrics.comparisons++;
             if (students[j].name < students[minIdx].name) {
                 minIdx = j;
             }
         }
         if (minIdx != i) {
             std::swap(students[i], students[minIdx]);
+            metrics.swaps++;
         }
     }
+    return metrics;
 }
 
 void selectionSortByAttendanceDescending(std::vector<Student>& students) {
