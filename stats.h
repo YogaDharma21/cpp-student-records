@@ -12,6 +12,11 @@ struct ClassStats {
     double medianGpa = 0.0;
 };
 
+struct SortStepMetrics {
+    int comparisons = 0;
+    int swaps = 0;
+};
+
 double averageGpa(const std::vector<Student>& students);
 double averageAttendance(const std::vector<Student>& students);
 double minGpa(const std::vector<Student>& students);
