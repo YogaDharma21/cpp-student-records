@@ -27,5 +27,6 @@ SortStepMetrics bubbleSortByGpaDescending(std::vector<Student>& students);
 SortStepMetrics selectionSortByNameAscending(std::vector<Student>& students);
 void selectionSortByAttendanceDescending(std::vector<Student>& students);
 void insertionSortByIdAscending(std::vector<Student>& students);
+int binarySearchById(const std::vector<Student>& sortedById, int targetId);
 
 #endif

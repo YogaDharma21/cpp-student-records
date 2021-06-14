@@ -119,3 +119,15 @@ void insertionSortByIdAscending(std::vector<Student>& students) {
         students[j] = key;
     }
 }
+
+int binarySearchById(const std::vector<Student>& sortedById, int targetId) {
+    int left = 0;
+    int right = static_cast<int>(sortedById.size()) - 1;
+    while (left <= right) {
+        int mid = (left + right) / 2;
+        if (sortedById[mid].id == targetId) return mid;
+        if (sortedById[mid].id < targetId) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}
