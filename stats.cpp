@@ -158,3 +158,12 @@ std::vector<Student> findAtRiskStudents(const std::vector<Student>& students) {
     }
     return flagged;
 }
+
+void printSortComparison(const std::vector<Student>& students) {
+    auto copyGpa = students;
+    auto copyName = students;
+    SortStepMetrics m1 = bubbleSortByGpaDescending(copyGpa);
+    SortStepMetrics m2 = selectionSortByNameAscending(copyName);
+    std::cout << "Bubble sort (GPA): " << m1.comparisons << " comparisons, " << m1.swaps << " swaps\n";
+    std::cout << "Selection sort (Name): " << m2.comparisons << " comparisons, " << m2.swaps << " swaps\n";
+}
