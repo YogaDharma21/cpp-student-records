@@ -37,5 +37,6 @@ void selectionSortByAttendanceDescending(std::vector<Student>& students);
 void insertionSortByIdAscending(std::vector<Student>& students);
 int binarySearchById(const std::vector<Student>& sortedById, int targetId);
 GpaBrackets computeGpaBrackets(const std::vector<Student>& students);
+std::vector<Student> findAtRiskStudents(const std::vector<Student>& students);
 
 #endif

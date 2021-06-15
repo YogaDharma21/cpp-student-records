@@ -148,3 +148,13 @@ GpaBrackets computeGpaBrackets(const std::vector<Student>& students) {
     }
     return b;
 }
+
+std::vector<Student> findAtRiskStudents(const std::vector<Student>& students) {
+    std::vector<Student> flagged;
+    for (const auto& s : students) {
+        if (s.gpa < 2.0 || (s.classesTotal > 0 && attendancePercent(s) < 75.0)) {
+            flagged.push_back(s);
+        }
+    }
+    return flagged;
+}
