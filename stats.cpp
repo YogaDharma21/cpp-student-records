@@ -136,3 +136,15 @@ int binarySearchById(const std::vector<Student>& sortedById, int targetId) {
     }
     return -1;
 }
+
+GpaBrackets computeGpaBrackets(const std::vector<Student>& students) {
+    GpaBrackets b;
+    for (const auto& s : students) {
+        if (s.gpa >= 3.5) b.countA++;
+        else if (s.gpa >= 3.0) b.countB++;
+        else if (s.gpa >= 2.0) b.countC++;
+        else if (s.gpa >= 1.0) b.countD++;
+        else b.countF++;
+    }
+    return b;
+}

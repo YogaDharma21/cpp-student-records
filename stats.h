@@ -17,6 +17,14 @@ struct SortStepMetrics {
     int swaps = 0;
 };
 
+struct GpaBrackets {
+    int countA = 0;
+    int countB = 0;
+    int countC = 0;
+    int countD = 0;
+    int countF = 0;
+};
+
 double averageGpa(const std::vector<Student>& students);
 double averageAttendance(const std::vector<Student>& students);
 double minGpa(const std::vector<Student>& students);
@@ -28,5 +36,6 @@ SortStepMetrics selectionSortByNameAscending(std::vector<Student>& students);
 void selectionSortByAttendanceDescending(std::vector<Student>& students);
 void insertionSortByIdAscending(std::vector<Student>& students);
 int binarySearchById(const std::vector<Student>& sortedById, int targetId);
+GpaBrackets computeGpaBrackets(const std::vector<Student>& students);
 
 #endif
