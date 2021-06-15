@@ -5,6 +5,14 @@
 #include <iostream>
 #include <utility>
 
+static std::string toLowerString(const std::string& raw) {
+    std::string out = raw;
+    for (char& ch : out) {
+        ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+    }
+    return out;
+}
+
 double averageGpa(const std::vector<Student>& students) {
     if (students.empty()) return 0.0;
     double sum = 0.0;
@@ -80,7 +88,7 @@ SortStepMetrics selectionSortByNameAscending(std::vector<Student>& students) {
         std::size_t minIdx = i;
         for (std::size_t j = i + 1; j < students.size(); ++j) {
             metrics.comparisons++;
-            if (students[j].name < students[minIdx].name) {
+            if (toLowerString(students[j].name) < toLowerString(students[minIdx].name)) {
                 minIdx = j;
             }
         }
