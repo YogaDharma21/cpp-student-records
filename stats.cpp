@@ -71,7 +71,7 @@ SortStepMetrics bubbleSortByGpaDescending(std::vector<Student>& students) {
         bool swapped = false;
         for (std::size_t j = 0; j + 1 < students.size() - i; ++j) {
             metrics.comparisons++;
-            if (students[j].gpa < students[j + 1].gpa) {
+            if (students[j].gpa < students[j + 1].gpa || (students[j].gpa == students[j + 1].gpa && students[j].id > students[j + 1].id)) {
                 std::swap(students[j], students[j + 1]);
                 metrics.swaps++;
                 swapped = true;
@@ -106,7 +106,7 @@ void selectionSortByAttendanceDescending(std::vector<Student>& students) {
         for (std::size_t j = i + 1; j < students.size(); ++j) {
             double pctJ = attendancePercent(students[j]);
             double pctBest = attendancePercent(students[bestIdx]);
-            if (pctJ > pctBest) {
+            if (pctJ > pctBest || (pctJ == pctBest && students[j].id < students[bestIdx].id)) {
                 bestIdx = j;
             }
         }
