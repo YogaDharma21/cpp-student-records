@@ -25,6 +25,12 @@ struct GpaBrackets {
     int countF = 0;
 };
 
+struct AttendanceBuckets {
+    int below75 = 0;
+    int mid75to89 = 0;
+    int high90plus = 0;
+};
+
 double averageGpa(const std::vector<Student>& students);
 double averageAttendance(const std::vector<Student>& students);
 double minGpa(const std::vector<Student>& students);
@@ -39,5 +45,6 @@ int binarySearchById(const std::vector<Student>& sortedById, int targetId);
 GpaBrackets computeGpaBrackets(const std::vector<Student>& students);
 std::vector<Student> findAtRiskStudents(const std::vector<Student>& students);
 void printSortComparison(const std::vector<Student>& students);
+AttendanceBuckets computeAttendanceBuckets(const std::vector<Student>& students);
 
 #endif

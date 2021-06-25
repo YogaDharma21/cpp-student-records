@@ -175,3 +175,14 @@ void printSortComparison(const std::vector<Student>& students) {
     std::cout << "Bubble sort (GPA): " << m1.comparisons << " comparisons, " << m1.swaps << " swaps\n";
     std::cout << "Selection sort (Name): " << m2.comparisons << " comparisons, " << m2.swaps << " swaps\n";
 }
+
+AttendanceBuckets computeAttendanceBuckets(const std::vector<Student>& students) {
+    AttendanceBuckets b;
+    for (const auto& s : students) {
+        double pct = attendancePercent(s);
+        if (pct < 75.0) b.below75++;
+        else if (pct < 90.0) b.mid75to89++;
+        else b.high90plus++;
+    }
+    return b;
+}
