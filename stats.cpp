@@ -186,3 +186,20 @@ AttendanceBuckets computeAttendanceBuckets(const std::vector<Student>& students)
     }
     return b;
 }
+
+void printClassReport(const std::vector<Student>& students) {
+    ClassStats st = computeClassStats(students);
+    GpaBrackets br = computeGpaBrackets(students);
+    AttendanceBuckets ab = computeAttendanceBuckets(students);
+    auto risk = findAtRiskStudents(students);
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "\n--- Class Report (" << students.size() << " students) ---\n";
+    std::cout << "Avg GPA: " << st.avgGpa << " | Median: " << st.medianGpa
+              << " | Min/Max: " << st.minGpa << "/" << st.maxGpa << "\n";
+    std::cout << "Avg Attendance: " << std::setprecision(1) << st.avgAttendance << "%\n";
+    std::cout << "GPA Tiers [A/B/C/D/F]: " << br.countA << "/" << br.countB
+              << "/" << br.countC << "/" << br.countD << "/" << br.countF << "\n";
+    std::cout << "Attendance [<75 / 75-89 / >=90]: " << ab.below75
+              << " / " << ab.mid75to89 << " / " << ab.high90plus << "\n";
+    std::cout << "At-risk count: " << risk.size() << "\n";
+}

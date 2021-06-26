@@ -46,5 +46,6 @@ GpaBrackets computeGpaBrackets(const std::vector<Student>& students);
 std::vector<Student> findAtRiskStudents(const std::vector<Student>& students);
 void printSortComparison(const std::vector<Student>& students);
 AttendanceBuckets computeAttendanceBuckets(const std::vector<Student>& students);
+void printClassReport(const std::vector<Student>& students);
 
 #endif
