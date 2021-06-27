@@ -5,6 +5,10 @@
 #include <iostream>
 #include <utility>
 
+static void swapStudents(Student& a, Student& b) {
+    std::swap(a, b);
+}
+
 static std::string toLowerString(const std::string& raw) {
     std::string out = raw;
     for (char& ch : out) {
@@ -75,7 +79,7 @@ SortStepMetrics bubbleSortByGpaDescending(std::vector<Student>& students) {
         for (std::size_t j = 0; j + 1 < students.size() - i; ++j) {
             metrics.comparisons++;
             if (students[j].gpa < students[j + 1].gpa || (students[j].gpa == students[j + 1].gpa && students[j].id > students[j + 1].id)) {
-                std::swap(students[j], students[j + 1]);
+                swapStudents(students[j], students[j + 1]);
                 metrics.swaps++;
                 swapped = true;
             }
@@ -96,7 +100,7 @@ SortStepMetrics selectionSortByNameAscending(std::vector<Student>& students) {
             }
         }
         if (minIdx != i) {
-            std::swap(students[i], students[minIdx]);
+            swapStudents(students[i], students[minIdx]);
             metrics.swaps++;
         }
     }
@@ -114,7 +118,7 @@ void selectionSortByAttendanceDescending(std::vector<Student>& students) {
             }
         }
         if (bestIdx != i) {
-            std::swap(students[i], students[bestIdx]);
+            swapStudents(students[i], students[bestIdx]);
         }
     }
 }
