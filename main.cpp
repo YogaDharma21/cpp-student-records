@@ -1,5 +1,6 @@
 #include "csv_io.h"
 #include "records.h"
+#include "stats.h"
 #include "student.h"
 #include <iostream>
 #include <limits>
@@ -23,6 +24,7 @@ int main() {
         std::cout << "\n=== Student Records Manager ===\n";
         std::cout << "1. List Students\n2. Add Student\n3. Search by Name\n"
                   << "4. Mark Attendance\n5. Update GPA\n6. Delete Student\n"
+                  << "7. Class Report\n8. Sort Students\n"
                   << "9. Save CSV\n"
                   << "0. Exit\nChoice: ";
         if (!(std::cin >> choice)) {
@@ -80,6 +82,8 @@ int main() {
             } else {
                 std::cout << "Not removed.\n";
             }
+        } else if (choice == 7) {
+            printClassReport(students);
         } else if (choice == 9) {
             if (saveStudentsCsv(csvPath, students)) { std::cout << "Saved.\n"; }
             else std::cout << "Save failed.\n";
