@@ -84,6 +84,16 @@ int main() {
             }
         } else if (choice == 7) {
             printClassReport(students);
+        } else if (choice == 8) {
+            int mode = 1;
+            std::cout << "Sort by: 1) GPA (Bubble)  2) Name (Selection)  3) Attendance (Selection)  4) ID (Insertion): ";
+            if (!(std::cin >> mode)) { clearInputLine(); continue; }
+            clearInputLine();
+            if (mode == 1) bubbleSortByGpaDescending(students);
+            else if (mode == 2) selectionSortByNameAscending(students);
+            else if (mode == 3) selectionSortByAttendanceDescending(students);
+            else insertionSortByIdAscending(students);
+            printStudentsTable(students);
         } else if (choice == 9) {
             if (saveStudentsCsv(csvPath, students)) { std::cout << "Saved.\n"; }
             else std::cout << "Save failed.\n";
