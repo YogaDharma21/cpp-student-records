@@ -51,6 +51,9 @@ double medianGpa(std::vector<Student> students) {
         return a.gpa < b.gpa;
     });
     std::size_t n = students.size();
+    if (n % 2 == 0) {
+        return (students[n / 2 - 1].gpa + students[n / 2].gpa) / 2.0;
+    }
     return students[n / 2].gpa;
 }
 
