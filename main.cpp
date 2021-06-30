@@ -26,6 +26,7 @@ int main() {
                   << "4. Mark Attendance\n5. Update GPA\n6. Delete Student\n"
                   << "7. Class Report\n8. Sort Students\n"
                   << "9. Save CSV\n"
+                  << "10. Export Honor Roll\n"
                   << "0. Exit\nChoice: ";
         if (!(std::cin >> choice)) {
             clearInputLine();
@@ -97,6 +98,11 @@ int main() {
         } else if (choice == 9) {
             if (saveStudentsCsv(csvPath, students)) { std::cout << "Saved.\n"; }
             else std::cout << "Save failed.\n";
+        } else if (choice == 10) {
+            auto honor = filterByHonorRoll(students);
+            if (exportFilteredCsv("data/export_honor_roll.csv", honor))
+                std::cout << "Exported " << honor.size() << " honor roll students.\n";
+            else std::cout << "Export failed.\n";
         }
     }
     return 0;
