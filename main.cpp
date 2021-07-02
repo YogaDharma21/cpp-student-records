@@ -12,8 +12,13 @@ static void clearInputLine() {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
-int main() {
+int main(int argc, char* argv[]) {
     std::string csvPath = "data/students.csv";
+    bool summaryOnly = false;
+    for (int i = 1; i < argc; ++i) {
+        std::string arg = argv[i];
+        csvPath = arg;
+    }
     auto loadRes = loadStudentsCsvWithReport(csvPath);
     std::vector<Student> students = loadRes.students;
     if (loadRes.skippedRows > 0) {
