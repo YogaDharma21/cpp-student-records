@@ -16,3 +16,9 @@ Beginner C++17 console application practicing structs, CSV file I/O, attendance 
 ## CSV Schema (`data/students.csv`)
 `id,name,gpa,classes_attended,classes_total`
 - Supports quoted names containing commas, CRLF line endings, and duplicate ID protection.
+
+## Sorting & Statistics Practice
+- Bubble sort by GPA descending (with early-exit swapped optimization)
+- Selection sort by name ascending and attendance descending
+- Insertion sort by ID ascending paired with binary search lookup
+- Comparison/swap counters and GPA/attendance distribution histograms
