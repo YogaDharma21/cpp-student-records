@@ -17,12 +17,20 @@ int main(int argc, char* argv[]) {
     bool summaryOnly = false;
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
-        csvPath = arg;
+        if (arg == "--summary") {
+            summaryOnly = true;
+        } else {
+            csvPath = arg;
+        }
     }
     auto loadRes = loadStudentsCsvWithReport(csvPath);
     std::vector<Student> students = loadRes.students;
     if (loadRes.skippedRows > 0) {
         std::cout << "Skipped " << loadRes.skippedRows << " invalid CSV rows.\n";
+    }
+    if (summaryOnly) {
+        printClassReport(students);
+        return 0;
     }
     int choice = -1;
     while (true) {
