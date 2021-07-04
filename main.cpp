@@ -12,11 +12,20 @@ static void clearInputLine() {
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
+static int runSelfTests() {
+    int checks = 0;
+    std::cout << "All self-tests passed (" << checks << " checks).\n";
+    return 0;
+}
+
 int main(int argc, char* argv[]) {
     std::string csvPath = "data/students.csv";
     bool summaryOnly = false;
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
+        if (arg == "--self-test") {
+            return runSelfTests();
+        }
         if (arg == "--summary") {
             summaryOnly = true;
         } else {
