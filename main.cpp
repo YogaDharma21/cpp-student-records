@@ -2,6 +2,8 @@
 #include "records.h"
 #include "stats.h"
 #include "student.h"
+#include <cmath>
+#include <cstdio>
 #include <iostream>
 #include <limits>
 #include <string>
@@ -14,6 +16,13 @@ static void clearInputLine() {
 
 static int runSelfTests() {
     int checks = 0;
+    const std::string tmpCsv = "data/test_students_tmp.csv";
+    std::vector<Student> seed = {{1, "Ada, Lovelace", 3.95, 19, 20}, {2, "Bob Lee", 2.80, 16, 20}};
+    if (!saveStudentsCsv(tmpCsv, seed)) return 1;
+    auto loaded = loadStudentsCsv(tmpCsv);
+    std::remove(tmpCsv.c_str());
+    if (loaded.size() != 2 || loaded[0].name != "Ada, Lovelace") return 1;
+    checks += 2;
     std::cout << "All self-tests passed (" << checks << " checks).\n";
     return 0;
 }
