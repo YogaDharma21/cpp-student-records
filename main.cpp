@@ -23,6 +23,18 @@ static int runSelfTests() {
     std::remove(tmpCsv.c_str());
     if (loaded.size() != 2 || loaded[0].name != "Ada, Lovelace") return 1;
     checks += 2;
+    std::vector<Student> list = {
+        {30, "Zoe", 3.1, 8, 10},
+        {10, "Amy", 3.9, 10, 10},
+        {20, "Max", 2.5, 6, 10}
+    };
+    bubbleSortByGpaDescending(list);
+    if (list[0].id != 10 || list[2].id != 20) return 1;
+    selectionSortByNameAscending(list);
+    if (list[0].name != "Amy" || list[2].name != "Zoe") return 1;
+    insertionSortByIdAscending(list);
+    if (list[0].id != 10 || list[2].id != 30) return 1;
+    checks += 3;
     std::cout << "All self-tests passed (" << checks << " checks).\n";
     return 0;
 }
