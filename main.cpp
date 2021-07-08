@@ -35,6 +35,16 @@ static int runSelfTests() {
     insertionSortByIdAscending(list);
     if (list[0].id != 10 || list[2].id != 30) return 1;
     checks += 3;
+    std::vector<Student> svec = {
+        {101, "A", 4.0, 10, 10},
+        {105, "B", 3.0, 8, 10},
+        {110, "C", 2.0, 6, 10},
+        {112, "D", 1.0, 5, 10}
+    };
+    if (std::fabs(averageGpa(svec) - 2.5) > 1e-6) return 1;
+    if (std::fabs(medianGpa(svec) - 2.5) > 1e-6) return 1;
+    if (binarySearchById(svec, 110) != 2 || binarySearchById(svec, 999) != -1) return 1;
+    checks += 3;
     std::cout << "All self-tests passed (" << checks << " checks).\n";
     return 0;
 }
