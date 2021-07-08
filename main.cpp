@@ -45,6 +45,17 @@ static int runSelfTests() {
     if (std::fabs(medianGpa(svec) - 2.5) > 1e-6) return 1;
     if (binarySearchById(svec, 110) != 2 || binarySearchById(svec, 999) != -1) return 1;
     checks += 3;
+    Student zeroCls{200, "Zero", 3.5, 0, 0};
+    if (attendancePercent(zeroCls) != 0.0) return 1;
+    std::vector<Student> mix = {
+        {1, "Safe", 3.2, 9, 10},
+        {2, "LowAtt", 3.4, 5, 10},
+        {3, "LowGpa", 1.7, 9, 10},
+        zeroCls
+    };
+    auto risk = findAtRiskStudents(mix);
+    if (risk.size() != 2) return 1;
+    checks += 2;
     std::cout << "All self-tests passed (" << checks << " checks).\n";
     return 0;
 }
