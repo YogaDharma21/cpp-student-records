@@ -79,6 +79,7 @@ int main(int argc, char* argv[]) {
     if (loadRes.skippedRows > 0) {
         std::cout << "Skipped " << loadRes.skippedRows << " invalid CSV rows.\n";
     }
+    bool dirty = false;
     if (summaryOnly) {
         printClassReport(students);
         return 0;
@@ -98,7 +99,16 @@ int main(int argc, char* argv[]) {
             continue;
         }
         clearInputLine();
-        if (choice == 0) break;
+        if (choice == 0) {
+            if (dirty) {
+                char ans = 'n';
+                std::cout << "Unsaved changes exist. Save before exit (y/n)? ";
+                if ((std::cin >> ans) && (ans == 'y' || ans == 'Y')) {
+                    saveStudentsCsv(csvPath, students);
+                }
+            }
+            break;
+        }
         if (choice == 1) {
             printStudentsTable(students);
         } else if (choice == 2) {
@@ -110,7 +120,7 @@ int main(int argc, char* argv[]) {
             if (!(std::cin >> s.gpa)) { clearInputLine(); continue; }
             clearInputLine();
             if (addStudent(students, s)) {
-                std::cout << "Added student ID " << s.id << ".\n";
+                std::cout << "Added student ID " << s.id << ".\n"; dirty = true;
             } else {
                 std::cout << "Failed to add student.\n";
             }
@@ -125,7 +135,7 @@ int main(int argc, char* argv[]) {
             if (!(std::cin >> id)) { clearInputLine(); continue; }
             std::cout << "Present (y/n)? ";
             std::cin >> pres; clearInputLine();
-            if (markAttendance(students, id, pres == 'y' || pres == 'Y')) { std::cout << "Updated.\n"; }
+            if (markAttendance(students, id, pres == 'y' || pres == 'Y')) { std::cout << "Updated.\n"; dirty = true; }
             else std::cout << "Student not found.\n";
         } else if (choice == 5) {
             int id = 0; double g = 0.0;
@@ -134,7 +144,7 @@ int main(int argc, char* argv[]) {
             std::cout << "New GPA: ";
             if (!(std::cin >> g)) { clearInputLine(); continue; }
             clearInputLine();
-            if (updateStudentGpa(students, id, g)) { std::cout << "GPA updated.\n"; }
+            if (updateStudentGpa(students, id, g)) { std::cout << "GPA updated.\n"; dirty = true; }
             else std::cout << "Update failed.\n";
         } else if (choice == 6) {
             int id = 0; char confirm = 'n';
@@ -143,7 +153,7 @@ int main(int argc, char* argv[]) {
             std::cout << "Confirm delete ID " << id << " (y/n)? ";
             std::cin >> confirm; clearInputLine();
             if ((confirm == 'y' || confirm == 'Y') && removeStudentById(students, id)) {
-                std::cout << "Removed.\n";
+                std::cout << "Removed.\n"; dirty = true;
             } else {
                 std::cout << "Not removed.\n";
             }
@@ -158,9 +168,9 @@ int main(int argc, char* argv[]) {
             else if (mode == 2) selectionSortByNameAscending(students);
             else if (mode == 3) selectionSortByAttendanceDescending(students);
             else insertionSortByIdAscending(students);
-            printStudentsTable(students);
+            printStudentsTable(students); dirty = true;
         } else if (choice == 9) {
-            if (saveStudentsCsv(csvPath, students)) { std::cout << "Saved.\n"; }
+            if (saveStudentsCsv(csvPath, students)) { std::cout << "Saved.\n"; dirty = false; }
             else std::cout << "Save failed.\n";
         } else if (choice == 10) {
             auto honor = filterByHonorRoll(students);
