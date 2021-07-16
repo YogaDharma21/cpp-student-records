@@ -94,6 +94,7 @@ int main(int argc, char* argv[]) {
                   << "10. Export Honor Roll\n"
                   << "0. Exit\nChoice: ";
         if (!(std::cin >> choice)) {
+            if (std::cin.eof()) break;
             clearInputLine();
             std::cout << "Invalid choice.\n";
             continue;
