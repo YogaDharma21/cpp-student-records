@@ -92,6 +92,7 @@ int main(int argc, char* argv[]) {
                   << "7. Class Report\n8. Sort Students\n"
                   << "9. Save CSV\n"
                   << "10. Export Honor Roll\n"
+                  << "11. Reload CSV\n"
                   << "0. Exit\nChoice: ";
         if (!(std::cin >> choice)) {
             if (std::cin.eof()) break;
@@ -178,6 +179,9 @@ int main(int argc, char* argv[]) {
             if (exportFilteredCsv("data/export_honor_roll.csv", honor))
                 std::cout << "Exported " << honor.size() << " honor roll students.\n";
             else std::cout << "Export failed.\n";
+        } else if (choice == 11) {
+            students = loadStudentsCsv(csvPath); dirty = false;
+            std::cout << "Reloaded " << students.size() << " records.\n";
         }
     }
     return 0;
