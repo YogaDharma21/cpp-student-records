@@ -150,3 +150,9 @@ void printStudentDetail(const Student& student) {
               << " | Attendance: " << student.classesAttended << "/" << student.classesTotal
               << " (" << std::setprecision(1) << attendancePercent(student) << "%)\n";
 }
+
+void normalizeOrderById(std::vector<Student>& students) {
+    std::stable_sort(students.begin(), students.end(), [](const Student& a, const Student& b) {
+        return a.id < b.id;
+    });
+}
