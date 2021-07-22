@@ -86,7 +86,7 @@ int main(int argc, char* argv[]) {
     }
     int choice = -1;
     while (true) {
-        std::cout << "\n=== Student Records Manager ===\n";
+        std::cout << "\n=== Student Records Manager" << (dirty ? " [UNSAVED]" : "") << " ===\n";
         std::cout << "1. List Students\n2. Add Student\n3. Search by Name\n"
                   << "4. Mark Attendance\n5. Update GPA\n6. Delete Student\n"
                   << "7. Class Report\n8. Sort Students\n"
