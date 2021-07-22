@@ -12,8 +12,11 @@ struct Student {
 };
 
 inline double attendancePercent(const Student& s) {
-    if (s.classesTotal <= 0) return 0.0;
-    return (static_cast<double>(s.classesAttended) * 100.0) / s.classesTotal;
+    if (s.classesTotal <= 0 || s.classesAttended < 0) {
+        return 0.0;
+    }
+    double pct = (static_cast<double>(s.classesAttended) * 100.0) / s.classesTotal;
+    return pct > 100.0 ? 100.0 : pct;
 }
 
 inline bool isValidStudent(const Student& s) {
