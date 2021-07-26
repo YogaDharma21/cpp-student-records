@@ -56,6 +56,15 @@ static int runSelfTests() {
     auto risk = findAtRiskStudents(mix);
     if (risk.size() != 2) return 1;
     checks += 2;
+    std::vector<Student> batch = {
+        {302, "Second", 3.1, 4, 5},
+        {301, "First", 3.4, 5, 5}
+    };
+    markBatchAttendance(batch, true);
+    if (batch[0].classesAttended != 5 || batch[0].classesTotal != 6) return 1;
+    normalizeOrderById(batch);
+    if (batch[0].id != 301 || batch[1].id != 302) return 1;
+    checks += 2;
     std::cout << "All self-tests passed (" << checks << " checks).\n";
     return 0;
 }
