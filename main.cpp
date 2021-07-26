@@ -93,6 +93,7 @@ int main(int argc, char* argv[]) {
                   << "9. Save CSV\n"
                   << "10. Export Honor Roll\n"
                   << "11. Reload CSV\n"
+                  << "12. Sort Comparison Benchmark\n"
                   << "0. Exit\nChoice: ";
         if (!(std::cin >> choice)) {
             if (std::cin.eof()) break;
@@ -182,6 +183,8 @@ int main(int argc, char* argv[]) {
         } else if (choice == 11) {
             students = loadStudentsCsv(csvPath); dirty = false;
             std::cout << "Reloaded " << students.size() << " records.\n";
+        } else if (choice == 12) {
+            printSortComparison(students);
         }
     }
     return 0;
