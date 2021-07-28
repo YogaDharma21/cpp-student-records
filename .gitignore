@@ -4,3 +4,6 @@
 *.obj
 build/
 .vscode/
+data/export_*.csv
+data/test_*.csv
+*.tmp
