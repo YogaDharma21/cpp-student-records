@@ -22,3 +22,11 @@ Beginner C++17 console application practicing structs, CSV file I/O, attendance 
 - Selection sort by name ascending and attendance descending
 - Insertion sort by ID ascending paired with binary search lookup
 - Comparison/swap counters and GPA/attendance distribution histograms
+
+## Build and CLI Flags
+```bash
+g++ -std=c++17 -Wall -Wextra -o records main.cpp records.cpp csv_io.cpp stats.cpp
+./records
+./records data/students.csv --summary
+./records --self-test
+```
